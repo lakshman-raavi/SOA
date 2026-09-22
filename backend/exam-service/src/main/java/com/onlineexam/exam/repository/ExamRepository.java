@@ -1,0 +1,9 @@
+package com.onlineexam.exam.repository;
+
+import com.onlineexam.exam.entity.Exam;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface ExamRepository extends JpaRepository<Exam, Long> {
+    List<Exam> findByCreatedBy(Long createdBy);
+}
