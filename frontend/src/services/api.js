@@ -21,10 +21,13 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
     (response) => response,
     (error) => {
-        // Handle 401 Unauthorized globally
+        // Handle 401 Unauthorized globally except on login endpoint
         if (error.response && error.response.status === 401) {
-            clearAuth();
-            window.location.href = "/login";
+            const isLoginRequest = error.config && error.config.url && error.config.url.includes("/api/auth/login");
+            if (!isLoginRequest) {
+                clearAuth();
+                window.location.href = "/login";
+            }
         }
         return Promise.reject(error);
     }

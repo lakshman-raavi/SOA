@@ -20,7 +20,7 @@ const Navbar = ({ toggleSidebar }) => {
             <div className="navbar-menu">
                 {isAuthenticated ? (
                     <>
-                        <span className="navbar-welcome">Welcome, {user.username} ({user.role})</span>
+                        <span className="navbar-welcome">Welcome, {user?.username} ({user?.role})</span>
                         <button onClick={logout} className="btn btn-primary btn-sm">Logout</button>
                     </>
                 ) : (
